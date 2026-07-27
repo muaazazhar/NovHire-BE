@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { ApplicationStatus, JobStatus, Prisma } from '@prisma/client';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
-import { buildPaginatedResult } from '../../common/dto/pagination.dto';
+import { buildPaginatedResult, resolvePageLimit } from '../../common/dto/pagination.dto';
 import { RoleSlug } from '../../common/enums';
 import type { AuthenticatedUser } from '../../common/interfaces';
 import { ApplicationQueryDto } from './dto/application-query.dto';
@@ -36,6 +36,7 @@ const applicationInclude = {
       id: true,
       headline: true,
       location: true,
+      summary: true,
       user: {
         select: {
           id: true,
@@ -43,6 +44,22 @@ const applicationInclude = {
           lastName: true,
           email: true,
           avatarUrl: true,
+        },
+      },
+      skills: {
+        include: { skill: true },
+        take: 8,
+        orderBy: { createdAt: 'asc' as const },
+      },
+      resumes: {
+        where: { deletedAt: null, isPrimary: true },
+        take: 1,
+        select: {
+          id: true,
+          fileName: true,
+          fileUrl: true,
+          mimeType: true,
+          isPrimary: true,
         },
       },
     },
@@ -256,6 +273,68 @@ export class ApplicationsService {
     );
   }
 
+  async findForCompany(user: AuthenticatedUser, query: ApplicationQueryDto) {
+    const companyFilter =
+      user.role === RoleSlug.ADMIN
+        ? {}
+        : {
+            job: {
+              companyId: (await this.requireRecruiter(user.id)).companyId,
+            },
+          };
+
+    return this.listApplications(
+      {
+        deletedAt: null,
+        ...companyFilter,
+        ...(query.jobId && { jobId: query.jobId }),
+        ...(query.status && { status: query.status }),
+        ...(query.stageId && { stageId: query.stageId }),
+        ...(query.minMatchScore != null && {
+          matchScore: { gte: query.minMatchScore },
+        }),
+        ...(query.search && {
+          OR: [
+            {
+              candidate: {
+                user: {
+                  OR: [
+                    {
+                      firstName: {
+                        contains: query.search,
+                        mode: 'insensitive',
+                      },
+                    },
+                    {
+                      lastName: {
+                        contains: query.search,
+                        mode: 'insensitive',
+                      },
+                    },
+                    {
+                      email: { contains: query.search, mode: 'insensitive' },
+                    },
+                  ],
+                },
+              },
+            },
+            {
+              candidate: {
+                headline: { contains: query.search, mode: 'insensitive' },
+              },
+            },
+            {
+              job: {
+                title: { contains: query.search, mode: 'insensitive' },
+              },
+            },
+          ],
+        }),
+      },
+      query,
+    );
+  }
+
   async findOne(user: AuthenticatedUser, id: string) {
     const application = await this.prisma.application.findFirst({
       where: { id, deletedAt: null },
@@ -435,8 +514,7 @@ export class ApplicationsService {
     where: Prisma.ApplicationWhereInput,
     query: ApplicationQueryDto,
   ) {
-    const page = query.page ?? 1;
-    const limit = query.limit ?? 20;
+    const { page, limit } = resolvePageLimit(query);
     const skip = (page - 1) * limit;
     const sortBy = this.resolveSortField(query.sortBy);
     const sortOrder = query.sortOrder ?? 'desc';

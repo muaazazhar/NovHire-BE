@@ -55,6 +55,19 @@ export class ApplicationsController {
     return this.applicationsService.findMine(user, query);
   }
 
+  @Get('company')
+  @Roles(RoleSlug.RECRUITER, RoleSlug.ADMIN)
+  @RequirePermissions(PermissionSlug.APPLICATIONS_READ)
+  @ApiOperation({
+    summary: 'List applications for the recruiter company (or all for admin)',
+  })
+  findForCompany(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query() query: ApplicationQueryDto,
+  ) {
+    return this.applicationsService.findForCompany(user, query);
+  }
+
   @Get('job/:jobId')
   @Roles(RoleSlug.RECRUITER, RoleSlug.ADMIN)
   @RequirePermissions(PermissionSlug.APPLICATIONS_READ)
