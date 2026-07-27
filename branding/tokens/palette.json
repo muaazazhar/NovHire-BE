@@ -1,0 +1,38 @@
+{
+  "brand": {
+    "company": "Novalith Labs",
+    "products": ["NovaCart", "NovaFlow", "NovaHire"]
+  },
+  "colors": {
+    "primary": "#2563EB",
+    "secondary": "#7C3AED",
+    "accent": "#06B6D4",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "danger": "#EF4444",
+    "background": "#F8FAFC",
+    "darkBackground": "#0F172A",
+    "surface": "#FFFFFF",
+    "darkSurface": "#1E293B",
+    "border": "#E2E8F0",
+    "textPrimary": "#0F172A",
+    "textSecondary": "#64748B"
+  },
+  "typography": {
+    "heading": "Manrope",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "logo": {
+    "strokeWidth": 1.75,
+    "viewBox": "0 0 32 32",
+    "appIconRadius": 8,
+    "iconLibrary": "lucide",
+    "iconStroke": 1.75
+  },
+  "radius": {
+    "control": 8,
+    "card": 12,
+    "modal": 16
+  }
+}

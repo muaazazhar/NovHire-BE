@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="NovaFlow">
+  <defs>
+    <style>
+      .nl-stroke { stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    </style>
+  </defs>
+  <!-- Shared outer hexagon -->
+  <path class="nl-stroke" d="M16 3.25
+    L26.25 9.05
+    V22.95
+    L16 28.75
+    L5.75 22.95
+    V9.05
+    Z"/>
+  <!-- Workflow nodes + connectors -->
+  <circle class="nl-stroke" cx="11.5" cy="12" r="2.1"/>
+  <circle class="nl-stroke" cx="20.5" cy="12" r="2.1"/>
+  <circle class="nl-stroke" cx="16" cy="20.5" r="2.1"/>
+  <path class="nl-stroke" d="M13.5 12.8 L14.6 18.2"/>
+  <path class="nl-stroke" d="M18.5 12.8 L17.4 18.2"/>
+  <path class="nl-stroke" d="M13.6 12 H18.4"/>
+</svg>

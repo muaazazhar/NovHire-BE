@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 32" fill="none" role="img" aria-label="Novalith Labs">
+  <g transform="translate(0,0)">
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"
+      d="M16 3.25 L26.25 9.05 V22.95 L16 28.75 L5.75 22.95 V9.05 Z"/>
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"
+      d="M11 21.5 V11 L16 16.5 L21 11 V21.5"/>
+  </g>
+  <text x="40" y="21.5" font-family="Manrope, Inter, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.02em" fill="currentColor">Novalith Labs</text>
+</svg>

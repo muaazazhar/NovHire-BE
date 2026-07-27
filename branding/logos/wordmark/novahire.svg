@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 32" fill="none" role="img" aria-label="NovaHire">
+  <g>
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"
+      d="M16 3.25 L26.25 9.05 V22.95 L16 28.75 L5.75 22.95 V9.05 Z"/>
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"
+      d="M10.75 14.25 H21.25 V21.5 H10.75 Z"/>
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"
+      d="M13.75 14.25 V12.75 C13.75 12 14.35 11.5 16 11.5 C17.65 11.5 18.25 12 18.25 12.75 V14.25"/>
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none" d="M16 16.5 V19.25"/>
+  </g>
+  <text x="40" y="21.5" font-family="Manrope, Inter, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.02em" fill="currentColor">NovaHire</text>
+</svg>

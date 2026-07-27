@@ -1,0 +1,28 @@
+# Dependencies
+node_modules
+dist
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Uploads & logs
+uploads
+logs
+*.log
+
+# IDE
+.idea
+.vscode
+*.swp
+.DS_Store
+
+# Test / coverage
+coverage
+
+# Prisma
+generated
+
+# OS
+Thumbs.db

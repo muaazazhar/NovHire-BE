@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 32" fill="none" role="img" aria-label="NovaCart">
+  <g>
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"
+      d="M16 3.25 L26.25 9.05 V22.95 L16 28.75 L5.75 22.95 V9.05 Z"/>
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"
+      d="M11.25 13.5 H20.75 L20 22.25 H12 Z"/>
+    <path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"
+      d="M13.5 13.5 V12.25 C13.5 11.1 14.5 10.25 16 10.25 C17.5 10.25 18.5 11.1 18.5 12.25 V13.5"/>
+  </g>
+  <text x="40" y="21.5" font-family="Manrope, Inter, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.02em" fill="currentColor">NovaCart</text>
+</svg>

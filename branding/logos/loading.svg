@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Loading">
+  <style>
+    @keyframes nl-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes nl-pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .nl-ring {
+      transform-origin: 24px 24px;
+      animation: nl-spin 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    .nl-mark {
+      animation: nl-pulse 1.4s ease-in-out infinite;
+    }
+  </style>
+  <!-- Soft track -->
+  <path class="nl-ring" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" fill="none"
+    d="M24 5.5 L38 13.5 V30.5 L24 38.5 L10 30.5 V13.5 Z" opacity="0.5"/>
+  <!-- Active arc segment via dash -->
+  <path class="nl-ring" stroke="#2563EB" stroke-width="2" stroke-linecap="round" fill="none"
+    stroke-dasharray="28 80"
+    d="M24 5.5 L38 13.5 V30.5 L24 38.5 L10 30.5 V13.5 Z"/>
+  <!-- Center crystal N -->
+  <g class="nl-mark" stroke="#2563EB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M17 31 V17 L24 24 L31 17 V31"/>
+  </g>
+</svg>

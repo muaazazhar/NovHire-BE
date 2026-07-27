@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-product="novahire">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novalith Labs — Brand System</title>
+  <link rel="icon" href="logos/favicon/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--nl-font-body);
+      background: var(--nl-color-bg);
+      color: var(--nl-color-text);
+      padding: var(--nl-space-12) var(--nl-space-8);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 {
+      font-family: var(--nl-font-heading);
+      font-size: 2.5rem;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    h2 {
+      font-family: var(--nl-font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: var(--nl-space-4);
+    }
+    .sub {
+      color: var(--nl-color-text-secondary);
+      font-size: 1.05rem;
+      margin-top: var(--nl-space-2);
+      margin-bottom: var(--nl-space-10);
+    }
+    .section { margin-bottom: var(--nl-space-12); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--nl-space-4);
+    }
+    .tile {
+      background: var(--nl-color-surface);
+      border: 1px solid var(--nl-color-border);
+      border-radius: var(--nl-radius-lg);
+      padding: var(--nl-space-6);
+      box-shadow: var(--nl-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--nl-space-4);
+      transition: box-shadow var(--nl-duration-normal) var(--nl-ease-standard);
+    }
+    .tile:hover { box-shadow: var(--nl-shadow-md); }
+    .tile img, .tile object { width: 48px; height: 48px; color: var(--nl-color-text); }
+    .tile .label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--nl-color-text-secondary);
+    }
+    .wordmark-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--nl-space-4);
+    }
+    .wordmark-row .tile {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: var(--nl-space-5) var(--nl-space-6);
+    }
+    .wordmark-row .tile img { width: auto; height: 28px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--nl-space-3); }
+    .swatch {
+      border-radius: var(--nl-radius-md);
+      overflow: hidden;
+      border: 1px solid var(--nl-color-border);
+      background: var(--nl-color-surface);
+    }
+    .swatch .chip { height: 72px; }
+    .swatch .meta { padding: var(--nl-space-3); }
+    .swatch .name { font-size: 0.8125rem; font-weight: 600; }
+    .swatch .hex {
+      font-family: var(--nl-font-mono);
+      font-size: 0.75rem;
+      color: var(--nl-color-text-secondary);
+    }
+    .type-sample { margin-bottom: var(--nl-space-4); }
+    .type-sample .meta {
+      font-family: var(--nl-font-mono);
+      font-size: 0.75rem;
+      color: var(--nl-color-text-tertiary);
+      margin-bottom: 4px;
+    }
+    .toolbar {
+      display: flex;
+      gap: var(--nl-space-2);
+      margin-bottom: var(--nl-space-8);
+    }
+    .toolbar button {
+      font-family: var(--nl-font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--nl-radius-md);
+      border: 1px solid var(--nl-color-border);
+      background: var(--nl-color-surface);
+      color: var(--nl-color-text);
+      cursor: pointer;
+      transition: all var(--nl-duration-fast) var(--nl-ease-standard);
+    }
+    .toolbar button:hover,
+    .toolbar button.active {
+      background: var(--nl-color-primary);
+      color: var(--nl-color-text-inverse);
+      border-color: var(--nl-color-primary);
+    }
+    .loading-demo {
+      display: flex;
+      align-items: center;
+      gap: var(--nl-space-6);
+      padding: var(--nl-space-8);
+      background: var(--nl-color-surface);
+      border: 1px solid var(--nl-color-border);
+      border-radius: var(--nl-radius-lg);
+    }
+    .loading-demo img { width: 64px; height: 64px; }
+    .skel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--nl-space-3);
+    }
+    .skel div { height: 12px; }
+    .skel div:first-child { width: 60%; height: 16px; }
+    .skel div:last-child { width: 40%; }
+    footer {
+      margin-top: var(--nl-space-16);
+      padding-top: var(--nl-space-6);
+      border-top: 1px solid var(--nl-color-border);
+      color: var(--nl-color-text-secondary);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body class="nl-root">
+  <div class="wrap">
+    <header>
+      <h1>Novalith Labs</h1>
+      <p class="sub">Shared design language for NovaCart, NovaFlow, and NovaHire</p>
+      <div class="toolbar">
+        <button type="button" class="active" data-mode="light">Light</button>
+        <button type="button" data-mode="dark">Dark</button>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Marks</h2>
+      <div class="grid">
+        <div class="tile">
+          <img src="logos/mark/novalith-labs.svg" alt="Novalith Labs" />
+          <span class="label">Novalith Labs</span>
+        </div>
+        <div class="tile">
+          <img src="logos/mark/novacart.svg" alt="NovaCart" />
+          <span class="label">NovaCart</span>
+        </div>
+        <div class="tile">
+          <img src="logos/mark/novaflow.svg" alt="NovaFlow" />
+          <span class="label">NovaFlow</span>
+        </div>
+        <div class="tile">
+          <img src="logos/mark/novahire.svg" alt="NovaHire" />
+          <span class="label">NovaHire</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Wordmarks</h2>
+      <div class="wordmark-row">
+        <div class="tile"><img src="logos/wordmark/novalith-labs.svg" alt="Novalith Labs" /></div>
+        <div class="tile"><img src="logos/wordmark/novacart.svg" alt="NovaCart" /></div>
+        <div class="tile"><img src="logos/wordmark/novaflow.svg" alt="NovaFlow" /></div>
+        <div class="tile"><img src="logos/wordmark/novahire.svg" alt="NovaHire" /></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Favicons</h2>
+      <div class="grid">
+        <div class="tile"><img src="logos/favicon/favicon.svg" alt="" /><span class="label">Labs</span></div>
+        <div class="tile"><img src="logos/favicon/novacart-favicon.svg" alt="" /><span class="label">Cart</span></div>
+        <div class="tile"><img src="logos/favicon/novaflow-favicon.svg" alt="" /><span class="label">Flow</span></div>
+        <div class="tile"><img src="logos/favicon/novahire-favicon.svg" alt="" /><span class="label">Hire</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Loading</h2>
+      <div class="loading-demo">
+        <img src="logos/loading.svg" alt="Loading" />
+        <div class="skel">
+          <div class="nl-skeleton"></div>
+          <div class="nl-skeleton"></div>
+          <div class="nl-skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Color palette</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#2563EB"></div><div class="meta"><div class="name">Primary</div><div class="hex">#2563EB</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#7C3AED"></div><div class="meta"><div class="name">Secondary</div><div class="hex">#7C3AED</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#06B6D4"></div><div class="meta"><div class="name">Accent</div><div class="hex">#06B6D4</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#10B981"></div><div class="meta"><div class="name">Success</div><div class="hex">#10B981</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#F59E0B"></div><div class="meta"><div class="name">Warning</div><div class="hex">#F59E0B</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#EF4444"></div><div class="meta"><div class="name">Danger</div><div class="hex">#EF4444</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0"></div><div class="meta"><div class="name">Background</div><div class="hex">#F8FAFC</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#0F172A"></div><div class="meta"><div class="name">Dark BG</div><div class="hex">#0F172A</div></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Typography</h2>
+      <div class="type-sample">
+        <div class="meta">Manrope · Bold · Display</div>
+        <div style="font-family:var(--nl-font-heading);font-size:2.5rem;font-weight:700;letter-spacing:-0.03em">Build with clarity</div>
+      </div>
+      <div class="type-sample">
+        <div class="meta">Inter · Regular · Body</div>
+        <div style="font-size:0.9375rem;color:var(--nl-color-text-secondary);max-width:36em">
+          Novalith products share one geometric language, one spacing rhythm, and one Ant Design token map so every surface feels like the same family.
+        </div>
+      </div>
+      <div class="type-sample">
+        <div class="meta">JetBrains Mono · Numbers</div>
+        <div class="nl-mono" style="font-size:1.125rem">$12,480.00 · 99.97% · v1.0.0</div>
+      </div>
+    </section>
+
+    <footer>
+      Stroke 1.75 · Radius 8 (controls) / 12 (cards) · Icons: Lucide · Themes: Ant Design v5
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.documentElement.setAttribute('data-theme', btn.dataset.mode);
+        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

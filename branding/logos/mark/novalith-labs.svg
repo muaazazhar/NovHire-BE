@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Novalith Labs">
+  <!-- Shared mark geometry: rounded hexagon + faceted crystal -->
+  <defs>
+    <style>
+      .nl-stroke { stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .nl-fill { fill: currentColor; }
+    </style>
+  </defs>
+  <!-- Outer rounded hexagon -->
+  <path class="nl-stroke" d="M16 3.25
+    L26.25 9.05
+    V22.95
+    L16 28.75
+    L5.75 22.95
+    V9.05
+    Z"/>
+  <!-- Inner crystal facets forming abstract N -->
+  <path class="nl-stroke" d="M11 21.5 V11 L16 16.5 L21 11 V21.5"/>
+</svg>
