@@ -30,18 +30,27 @@ export class RolesService {
     const sortBy = this.resolveSortBy(query.sortBy);
     const sortOrder = query.sortOrder ?? 'asc';
 
-    const [data, total] = await Promise.all([
+    const [rows, total] = await Promise.all([
       this.prisma.role.findMany({
         where,
         skip,
         take: limit,
         orderBy: { [sortBy]: sortOrder },
         include: {
+          permissions: {
+            include: { permission: true },
+            orderBy: { permission: { module: 'asc' } },
+          },
           _count: { select: { users: true, permissions: true } },
         },
       }),
       this.prisma.role.count({ where }),
     ]);
+
+    const data = rows.map((role) => ({
+      ...role,
+      permissions: role.permissions.map((rp) => rp.permission),
+    }));
 
     return buildPaginatedResult(data, total, page, limit);
   }

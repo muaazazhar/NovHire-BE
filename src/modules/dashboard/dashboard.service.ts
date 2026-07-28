@@ -241,7 +241,28 @@ export class DashboardService {
   private async getCandidateDashboard(userId: string) {
     const candidate = await this.prisma.candidate.findFirst({
       where: { userId, deletedAt: null },
-      select: { id: true },
+      select: {
+        id: true,
+        headline: true,
+        summary: true,
+        location: true,
+        city: true,
+        country: true,
+        website: true,
+        linkedinUrl: true,
+        githubUrl: true,
+        portfolioUrl: true,
+        availability: true,
+        _count: {
+          select: {
+            skills: true,
+            experiences: true,
+            education: true,
+            certifications: true,
+            resumes: true,
+          },
+        },
+      },
     });
     if (!candidate) {
       throw new ForbiddenException('Candidate profile not found');
@@ -294,6 +315,7 @@ export class DashboardService {
 
     const applicationsByStatus = this.mapStatusCounts(applicationsByStatusRaw);
     const hiringFunnel = this.buildHiringFunnel(applicationsByStatus);
+    const profileCompletion = this.computeProfileCompletion(candidate);
 
     return {
       role: RoleSlug.CANDIDATE,
@@ -303,6 +325,7 @@ export class DashboardService {
         bookmarks,
         offers: applicationsByStatus[ApplicationStatus.OFFER] ?? 0,
         hired: applicationsByStatus[ApplicationStatus.HIRED] ?? 0,
+        profileCompletion,
       },
       charts: {
         applicationsByStatus,
@@ -310,6 +333,50 @@ export class DashboardService {
       },
       recentApplications,
     };
+  }
+
+  private computeProfileCompletion(candidate: {
+    headline: string | null;
+    summary: string | null;
+    location: string | null;
+    city: string | null;
+    country: string | null;
+    website: string | null;
+    linkedinUrl: string | null;
+    githubUrl: string | null;
+    portfolioUrl: string | null;
+    availability: string | null;
+    _count: {
+      skills: number;
+      experiences: number;
+      education: number;
+      certifications: number;
+      resumes: number;
+    };
+  }): number {
+    const checks = [
+      Boolean(candidate.headline?.trim()),
+      Boolean(candidate.summary?.trim()),
+      Boolean(
+        candidate.location?.trim() ||
+          candidate.city?.trim() ||
+          candidate.country?.trim(),
+      ),
+      candidate._count.skills > 0,
+      candidate._count.experiences > 0,
+      candidate._count.education > 0,
+      candidate._count.resumes > 0,
+      Boolean(
+        candidate.website?.trim() ||
+          candidate.linkedinUrl?.trim() ||
+          candidate.githubUrl?.trim() ||
+          candidate.portfolioUrl?.trim(),
+      ),
+      Boolean(candidate.availability?.trim()),
+      candidate._count.certifications > 0,
+    ];
+    const filled = checks.filter(Boolean).length;
+    return Math.round((filled / checks.length) * 100);
   }
 
   private mapStatusCounts(

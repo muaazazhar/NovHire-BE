@@ -38,6 +38,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { ReportsModule } from './modules/reports/reports.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { AdminModule } from './modules/admin/admin.module';
 import { SettingsModule } from './modules/settings/settings.module';
 import { ActivityLogsModule } from './modules/activity-logs/activity-logs.module';
 import { AuditLogsModule } from './modules/audit-logs/audit-logs.module';
@@ -90,6 +91,7 @@ const bullmqEnabled = process.env.BULLMQ_ENABLED === 'true';
     DashboardModule,
     ReportsModule,
     AnalyticsModule,
+    AdminModule,
     SettingsModule,
     ActivityLogsModule,
     AuditLogsModule,
