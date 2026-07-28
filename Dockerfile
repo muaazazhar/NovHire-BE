@@ -23,11 +23,13 @@ RUN addgroup -g 1001 -S nodejs && adduser -S nestjs -u 1001
 
 COPY package*.json ./
 COPY prisma ./prisma/
+COPY prisma.config.ts ./prisma.config.ts
 
 RUN npm ci --omit=dev && npx prisma generate && npm cache clean --force
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
 
 RUN mkdir -p uploads logs && chown -R nestjs:nodejs /app
 

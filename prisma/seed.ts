@@ -1,6 +1,6 @@
 import { PrismaClient, EmploymentType, ExperienceLevel, ApplicationStatus, InterviewType, InterviewStatus, NotificationType, SkillLevel, MessageStatus } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
-import { DEFAULT_ATS_STAGES } from '../src/common/enums';
+import { DEFAULT_ATS_STAGES } from './constants';
 
 const prisma = new PrismaClient();
 
