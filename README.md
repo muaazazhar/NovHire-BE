@@ -97,14 +97,17 @@ Applied → Screening → Interview → Technical → Offer → Hired
 
 ## Auth
 
-- `POST /api/v1/auth/register` — candidate or recruiter
-- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/register` — candidate or recruiter (returns `requiresVerification`; no tokens until verified)
+- `POST /api/v1/auth/login` — requires `emailVerified`; otherwise `403 EMAIL_NOT_VERIFIED`
 - `POST /api/v1/auth/refresh`
 - `POST /api/v1/auth/logout`
 - `POST /api/v1/auth/verify-email`
+- `POST /api/v1/auth/resend-verification`
 - `POST /api/v1/auth/forgot-password`
 - `POST /api/v1/auth/reset-password`
 - `GET  /api/v1/auth/me`
+
+Emails are sent via **Resend** (`RESEND_API_KEY`, `RESEND_FROM`). Seeded demo accounts are verified by default.
 
 Global JWT guard with `@Public()`, `@Roles()`, and `@RequirePermissions()`.
 
@@ -134,6 +137,11 @@ See `.env.example`. Required:
 - `DATABASE_URL`
 - `JWT_SECRET`
 - `JWT_REFRESH_SECRET`
+
+Email (recommended):
+
+- `RESEND_API_KEY`
+- `RESEND_FROM` — default `NovaHire <onboarding@resend.dev>` until your domain is verified in Resend
 
 Validated on boot via `class-validator`.
 
@@ -172,7 +180,8 @@ Login requests store `accessToken` / `refreshToken` collection variables.
 | Script | Purpose |
 |--------|---------|
 | `npm run start:dev` | Watch mode |
-| `npm run build` | Compile |
+| `npm run build` | Generate Prisma client, compile, then `prisma migrate deploy` |
+| `npm run start:prod` | Apply migrations, then start the API |
 | `npm run prisma:migrate` | Dev migrations |
 | `npm run prisma:seed` | Seed database |
 | `npm run db:reset` | Reset + migrate + seed |

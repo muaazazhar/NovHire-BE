@@ -88,6 +88,12 @@ export class VerifyEmailDto {
   token!: string;
 }
 
+export class ResendVerificationDto {
+  @ApiProperty({ example: 'jane@example.com' })
+  @IsEmail()
+  email!: string;
+}
+
 export class ChangePasswordDto {
   @ApiProperty()
   @IsString()

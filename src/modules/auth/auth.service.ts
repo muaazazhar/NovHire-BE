@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -17,6 +18,7 @@ import {
   LoginDto,
   RefreshTokenDto,
   RegisterDto,
+  ResendVerificationDto,
   ResetPasswordDto,
   VerifyEmailDto,
 } from './dto/auth.dto';
@@ -91,13 +93,18 @@ export class AuthService {
       EmailTokenType.EMAIL_VERIFICATION,
       24,
     );
-    await this.mail.sendVerificationEmail(user.email, verifyToken);
-
-    const tokens = await this.issueTokens(user.id, user.email, role.slug);
+    await this.mail.sendVerificationEmail(
+      user.email,
+      verifyToken,
+      user.firstName,
+    );
 
     return {
+      requiresVerification: true,
+      email: user.email,
+      message:
+        'Account created. Check your email to verify before signing in.',
       user: this.sanitizeUser(user, role.slug),
-      ...tokens,
     };
   }
 
@@ -113,6 +120,15 @@ export class AuthService {
 
     if (user.status === 'SUSPENDED') {
       throw new UnauthorizedException('Account suspended');
+    }
+
+    if (!user.emailVerified) {
+      throw new ForbiddenException({
+        message: 'Please verify your email before signing in',
+        error: 'EMAIL_NOT_VERIFIED',
+        code: 'EMAIL_NOT_VERIFIED',
+        email: user.email,
+      });
     }
 
     await this.prisma.user.update({
@@ -153,6 +169,15 @@ export class AuthService {
       throw new UnauthorizedException('Invalid refresh token');
     }
 
+    if (!stored.user.emailVerified) {
+      throw new ForbiddenException({
+        message: 'Please verify your email before signing in',
+        error: 'EMAIL_NOT_VERIFIED',
+        code: 'EMAIL_NOT_VERIFIED',
+        email: stored.user.email,
+      });
+    }
+
     await this.prisma.refreshToken.update({
       where: { id: stored.id },
       data: { revokedAt: new Date() },
@@ -191,7 +216,7 @@ export class AuthService {
       EmailTokenType.EMAIL_VERIFICATION,
     );
 
-    await this.prisma.user.update({
+    const user = await this.prisma.user.update({
       where: { id: token.userId },
       data: {
         emailVerified: true,
@@ -200,7 +225,47 @@ export class AuthService {
       },
     });
 
+    try {
+      await this.mail.sendWelcomeEmail(user.email, user.firstName);
+    } catch {
+      // Verification succeeded even if welcome email fails
+    }
+
     return { message: 'Email verified successfully' };
+  }
+
+  async resendVerification(dto: ResendVerificationDto) {
+    const user = await this.prisma.user.findFirst({
+      where: { email: dto.email.toLowerCase(), deletedAt: null },
+    });
+
+    // Always return success to prevent email enumeration
+    if (user && !user.emailVerified) {
+      await this.prisma.emailToken.updateMany({
+        where: {
+          userId: user.id,
+          type: EmailTokenType.EMAIL_VERIFICATION,
+          usedAt: null,
+        },
+        data: { usedAt: new Date() },
+      });
+
+      const verifyToken = await this.createEmailToken(
+        user.id,
+        EmailTokenType.EMAIL_VERIFICATION,
+        24,
+      );
+      await this.mail.sendVerificationEmail(
+        user.email,
+        verifyToken,
+        user.firstName,
+      );
+    }
+
+    return {
+      message:
+        'If an unverified account exists for this email, a new verification link has been sent',
+    };
   }
 
   async forgotPassword(dto: ForgotPasswordDto) {
@@ -215,7 +280,11 @@ export class AuthService {
         EmailTokenType.PASSWORD_RESET,
         1,
       );
-      await this.mail.sendPasswordResetEmail(user.email, resetToken);
+      await this.mail.sendPasswordResetEmail(
+        user.email,
+        resetToken,
+        user.firstName,
+      );
     }
 
     return { message: 'If the email exists, a reset link has been sent' };

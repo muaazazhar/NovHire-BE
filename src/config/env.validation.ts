@@ -90,6 +90,14 @@ export class EnvironmentVariables {
 
   @IsString()
   @IsOptional()
+  RESEND_API_KEY?: string;
+
+  @IsString()
+  @IsOptional()
+  RESEND_FROM: string = 'NovaHire <onboarding@resend.dev>';
+
+  @IsString()
+  @IsOptional()
   SMTP_HOST?: string;
 
   @IsInt()

@@ -9,8 +9,8 @@ RUN npm ci
 
 COPY . .
 
-RUN npx prisma generate
-RUN npm run build
+# Compile only here — migrate runs at container start (DB may be unavailable at build time)
+RUN npx prisma generate && npx nest build
 
 # ─────────────────────────────────────────────
 FROM node:20-alpine AS production

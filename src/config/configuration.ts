@@ -19,6 +19,13 @@ export default () => ({
     model: process.env.AI_MODEL || 'gpt-4o-mini',
     baseUrl: process.env.AI_BASE_URL,
   },
+  resend: {
+    apiKey: process.env.RESEND_API_KEY,
+    from:
+      process.env.RESEND_FROM ||
+      process.env.SMTP_FROM ||
+      'NovaHire <onboarding@resend.dev>',
+  },
   smtp: {
     host: process.env.SMTP_HOST,
     port: parseInt(process.env.SMTP_PORT || '587', 10),
