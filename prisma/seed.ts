@@ -206,6 +206,7 @@ async function main() {
     data: {
       email: 'admin@novahire.app',
       passwordHash: adminHash,
+      isDemo: true, // published on the portfolio: read-only
       firstName: 'Nova',
       lastName: 'Admin',
       roleId: adminRole.id,
@@ -258,6 +259,7 @@ async function main() {
       data: {
         email: `recruiter${i + 1}@novahire.app`,
         passwordHash,
+        isDemo: true, // seeded logins share a published password: read-only
         firstName,
         lastName,
         phone: `+1555000${String(i + 1).padStart(4, '0')}`,
@@ -290,6 +292,7 @@ async function main() {
       data: {
         email: `candidate${i + 1}@novahire.app`,
         passwordHash,
+        isDemo: true, // seeded logins share a published password: read-only
         firstName,
         lastName,
         phone: `+1555100${String(i + 1).padStart(4, '0')}`,

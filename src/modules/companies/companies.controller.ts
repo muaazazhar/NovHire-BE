@@ -16,7 +16,8 @@ import {
   ListCompaniesDto,
   UpdateCompanyDto,
 } from './dto/companies.dto';
-import { Public, RequirePermissions, Roles } from '../../common/decorators';
+import { CurrentUser, Public, RequirePermissions, Roles } from '../../common/decorators';
+import type { AuthenticatedUser } from '../../common/interfaces';
 import { PermissionSlug, RoleSlug } from '../../common/enums';
 
 @ApiTags('Companies')
@@ -61,8 +62,9 @@ export class CompaniesController {
   update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateCompanyDto,
+    @CurrentUser() user: AuthenticatedUser,
   ) {
-    return this.companiesService.update(id, dto);
+    return this.companiesService.update(id, dto, user);
   }
 
   @Delete(':id')

@@ -15,6 +15,7 @@ export interface AuthenticatedUser {
   role: string;
   roleId: string;
   permissions: string[];
+  isDemo: boolean;
 }
 
 export interface AuthenticatedRequest extends Request {

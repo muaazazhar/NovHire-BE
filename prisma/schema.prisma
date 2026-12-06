@@ -129,6 +129,7 @@ model User {
   avatarUrl         String?    @map("avatar_url")
   status            UserStatus @default(PENDING_VERIFICATION)
   emailVerified     Boolean    @default(false) @map("email_verified")
+  isDemo            Boolean    @default(false) @map("is_demo") /// read-only demo login
   emailVerifiedAt   DateTime?  @map("email_verified_at")
   lastLoginAt       DateTime?  @map("last_login_at")
   roleId            String     @map("role_id") @db.Uuid

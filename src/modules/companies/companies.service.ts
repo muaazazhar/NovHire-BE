@@ -1,9 +1,12 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { AuthenticatedUser } from '../../common/interfaces';
+import { RoleSlug } from '../../common/enums';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import { buildPaginatedResult } from '../../common/dto/pagination.dto';
 import {
@@ -119,8 +122,22 @@ export class CompaniesService {
     return company;
   }
 
-  async update(id: string, dto: UpdateCompanyDto) {
+  async update(id: string, dto: UpdateCompanyDto, actor: AuthenticatedUser) {
     await this.ensureExists(id);
+
+    // Recruiters may only edit their own company, and cannot self-verify it.
+    if (actor.role !== RoleSlug.ADMIN) {
+      const recruiter = await this.prisma.recruiter.findFirst({
+        where: { userId: actor.id, deletedAt: null },
+        select: { companyId: true },
+      });
+      if (!recruiter || recruiter.companyId !== id) {
+        throw new ForbiddenException('You can only edit your own company');
+      }
+      if (dto.isVerified !== undefined) {
+        throw new ForbiddenException('Only admins can change company verification');
+      }
+    }
 
     let slug: string | undefined;
     if (dto.slug) {

@@ -273,8 +273,8 @@ export class AuthService {
       where: { email: dto.email.toLowerCase() },
     });
 
-    // Always return success to prevent email enumeration
-    if (user) {
+    // Always return success to prevent email enumeration. Demo logins are shared, so never reset them.
+    if (user && !user.isDemo) {
       const resetToken = await this.createEmailToken(
         user.id,
         EmailTokenType.PASSWORD_RESET,

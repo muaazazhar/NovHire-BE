@@ -42,6 +42,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       role: user.role.slug,
       roleId: user.roleId,
       permissions: user.role.permissions.map((rp) => rp.permission.slug),
+      isDemo: user.isDemo,
     };
   }
 }
